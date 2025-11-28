@@ -1,6 +1,5 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" integrity="sha384-JcKb8q3iqJ61gNV9KGb8thSsNjpSL0n8PARn9HuZOnIxN0hoP+VmmDGMN5t9UJ0Z" crossorigin="anonymous" />
     <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js" integrity="sha384-DfXdz2htPH0lsSSs5nCTpuj/zy4C+OGpamoFVy38MVBnE+IbbVYUew+OrCXaRkfj" crossorigin="anonymous"></script>
@@ -8,42 +7,14 @@
     <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js" integrity="sha384-B4gt1jrGC7Jh4AgTPSdUtOBvfO8shuf57BaghqFfPlYxofvL8/KUEfYiJOMMV+rV" crossorigin="anonymous"></script>
     <style>
 @import url("https://fonts.googleapis.com/css2?family=Bree+Serif&family=Caveat:wght@400;700&family=Lobster&family=Monoton&family=Open+Sans:ital,wght@0,400;0,700;1,400;1,700&family=Playfair+Display+SC:ital,wght@0,400;0,700;1,700&family=Playfair+Display:ital,wght@0,400;0,700;1,700&family=Roboto:ital,wght@0,400;0,700;1,400;1,700&family=Source+Sans+Pro:ital,wght@0,400;0,700;1,700&family=Work+Sans:ital,wght@0,400;0,700;1,700&display=swap");
-
-.button-maker-bg-container {
-    background-image: linear-gradient(to right, #09203f, #537895);
-}
-.button-maker-heading {
-    color: #ffffff;
-    font-family: "Roboto";
-    font-size: 32px;
-    font-weight: 500;
-}
-.button-maker-container {
-    border-radius: 10px;
-}
-.input-label {
-    color: #7b8794;
-    font-family: "Roboto";
-    font-size: 12px;
-    font-weight: bold;
-    margin-top: 12px;
-    margin-bottom: 6px;
-}
-.user-input {
-    width: 100%;
-    height: 40px;
-    border-style: solid;
-    border-width: 1px;
-    border-color: #cbd2d9;
-    border-radius: 4px;
-    padding-left: 12px;
-}
-.custom-button {
-    font-family: "Roboto";
-}
+.button-maker-bg-container {background-image: linear-gradient(to right, #09203f, #537895);}
+.button-maker-heading {color: #ffffff; font-family: "Roboto"; font-size: 32px; font-weight: 500;}
+.button-maker-container {border-radius: 10px;}
+.input-label {color: #7b8794; font-family: "Roboto"; font-size: 12px; font-weight: bold; margin-top: 12px; margin-bottom: 6px;}
+.user-input {width: 100%; height: 40px; border-style: solid; border-width: 1px; border-color: #cbd2d9; border-radius: 4px; padding-left: 12px;}
+.custom-button {font-family: "Roboto";}
 	</style>
 </head>
-
 <body>
     <div class="button-maker-bg-container p-4">
         <h1 class="button-maker-heading text-center mb-4">Button Maker</h1>
@@ -51,57 +22,24 @@
             <div class="container">
                 <div class="row">
                     <div class="col-12 col-md-7">
-                        <p class="input-label">BACKGROUND COLOR</p>
-                        <input class="user-input" type="text" id="bgColorInput" />
-                        <p class="input-label">FONT COLOR</p>
-                        <input class="user-input" type="text" id="fontColorInput" />
-                        <p class="input-label">FONT SIZE (in px)</p>
-                        <input class="user-input" type="text" id="fontSizeInput" />
-                        <p class="input-label">FONT WEIGHT</p>
-                        <input class="user-input" type="text" id="fontWeightInput" />
-                        <p class="input-label">PADDING (in px)</p>
-                        <input class="user-input" type="text" id="paddingInput" />
-                        <p class="input-label">BORDER RADIUS (in px)</p>
-                        <input class="user-input" type="text" id="borderRadiusInput" />
-                        <div class="text-right mt-4">
-                            <button id="applyButton" class="btn btn-primary" onclick="newButton()">
-                                Apply
-                            </button>
-                        </div>
+                        <p class="input-label">BACKGROUND COLOR</p><input class="user-input" type="text" id="bgColorInput" />
+                        <p class="input-label">FONT COLOR</p><input class="user-input" type="text" id="fontColorInput" />
+                        <p class="input-label">FONT SIZE (in px)</p><input class="user-input" type="text" id="fontSizeInput" />
+                        <p class="input-label">FONT WEIGHT</p><input class="user-input" type="text" id="fontWeightInput" />
+                        <p class="input-label">PADDING (in px)</p><input class="user-input" type="text" id="paddingInput" />
+                        <p class="input-label">BORDER RADIUS (in px)</p><input class="user-input" type="text" id="borderRadiusInput" />
+                        <div class="text-right mt-4"><button id="applyButton" class="btn btn-primary" onclick="newButton()">Apply</button></div>
                     </div>
-                    <div class="col-12 col-md-5 mt-4 text-center">
-                        <button class="custom-button" id="customButton">Custom Button</button>
-                    </div>
+                    <div class="col-12 col-md-5 mt-4 text-center"><button class="custom-button" id="customButton">Custom Button</button></div>
                 </div>
             </div>
         </div>
     </div>
 <script>
-let bgColor = document.getElementById("bgColorInput");
-let fontC = document.getElementById("fontColorInput");
-let fontS = document.getElementById("fontSizeInput");
-let fontW = document.getElementById("fontWeightInput");
-let padding = document.getElementById("paddingInput");
-let bdrRadius = document.getElementById("borderRadiusInput");
-let button = document.getElementById("customButton");
-
-function newButton() {
-    let bg = bgColor.value.trim();
-    let size = fontS.value.trim();
-    let color = fontC.value.trim();
-    let weight = fontW.value.trim();
-    let pad = padding.value.trim();
-    let rad = bdrRadius.value.trim();
-
-    if (bg) button.style.backgroundColor = bg;
-    if (size) button.style.fontSize = parseInt(size) + "px";
-    if (color) button.style.color = color;
-    if (weight) button.style.setProperty("font-weight", weight, "important");
-    if (pad) button.style.padding = parseInt(pad) + "px";
-    if (rad) button.style.borderRadius = parseInt(rad) + "px";
-}
+let bgColor = document.getElementById("bgColorInput"); let fontC = document.getElementById("fontColorInput"); let fontS = document.getElementById("fontSizeInput");
+let fontW = document.getElementById("fontWeightInput"); let padding = document.getElementById("paddingInput"); let bdrRadius = document.getElementById("borderRadiusInput"); let button = document.getElementById("customButton");
+function newButton() {let bg = bgColor.value.trim(); let size = fontS.value.trim(); let color = fontC.value.trim(); let weight = fontW.value.trim(); let pad = padding.value.trim(); let rad = bdrRadius.value.trim(); 
+					  if (bg) button.style.backgroundColor = bg; if (size) button.style.fontSize = parseInt(size) + "px"; if (color) button.style.color = color; if (weight) button.style.setProperty("font-weight", weight, "important"); if (pad) button.style.padding = parseInt(pad) + "px"; if (rad) button.style.borderRadius = parseInt(rad) + "px";}
 </script>
-
 </body>
-
 </html>
